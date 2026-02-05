@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: school_db
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  app:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgres://admin:password123@db:5432/school_db
+    depends_on:
+      - db
+
+volumes:
+  db_data:
